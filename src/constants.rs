@@ -26,6 +26,7 @@ pub const REMINDER_CHECK_MS: u64 = 30_000; // due-reminder poll
 
 // --- Limits -----------------------------------------------------------------
 pub const MAX_IMPORT_BYTES: u64 = 10 * 1024 * 1024; // notes import cap (10 MB)
+
 /// Free disk space required before downloading a client, as a multiple of the
 /// archive size (archive + extracted tree coexist during installation).
 pub const CLIENT_DISK_SPACE_FACTOR: f64 = 2.5;
@@ -50,7 +51,7 @@ pub const CLIENT_EXPECTED_SIZE: u64 = 0;
 pub const CLIENT_SHA256: &str = "";
 
 pub const CLIENT_DISPLAY_NAME: &str = "WoW 3.3.5a";
-pub const WINDOW_TITLE: &str = "Sylvania Launcher - World of Warcraft 3.3.5";
+pub const WINDOW_TITLE: &str = "Sylvanas Launcher - World of Warcraft 3.3.5a";
 pub const CLIENT_EXE_NAME: &str = "Wow.exe";
 pub const DEFAULT_REALM_NAME: &str = "Sylvania";
 pub const DEFAULT_REALMLIST: &str = "set realmlist sylvania-servergame.com";
@@ -58,14 +59,13 @@ pub const APP_VERSION: &str = "3.1";
 
 // --- Theme ------------------------------------------------------------------
 pub const ACCENT_COLOR: &str = "#d4af37"; // WoW gold
-pub const BACKGROUNDS: [&str; 8] = [
+pub const BACKGROUNDS: [&str; 7] = [
     "Alliance",
-    "Arbre de Vie",
-    "Azeroth",
     "Horde",
+    "Azeroth",
+    "Tree",
     "Ilidan",
     "Lich King",
     "Ragnaros",
-    "Taverne",
 ];
-pub const DEFAULT_BACKGROUND: &str = "Azeroth";
+pub const DEFAULT_BACKGROUND: &str = "Lich King";
