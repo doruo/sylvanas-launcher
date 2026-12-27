@@ -62,8 +62,11 @@ enum Click {
 }
 
 pub struct MainWindow {
+
     theme: Theme,
+
     background: Option<egui::TextureHandle>,
+
     /// Background being decoded off the UI thread (name, result).
     pending_bg: Option<(String, Receiver<Option<egui::ColorImage>>)>,
     logo: Option<egui::TextureHandle>,
@@ -71,6 +74,7 @@ pub struct MainWindow {
     stats: Stats,
     primary: PrimaryState,
     status: Status,
+
     /// Active server (name, host).
     server: Option<(String, String)>,
     progress_row: Option<ProgressRow>,
@@ -82,6 +86,7 @@ pub struct MainWindow {
     watch: ProcessWatch,
     wow_running: bool,
     session_start: Option<Instant>,
+
     /// Set when the game is launched from here: keeps the hidden (minimized)
     /// window ticking until the process shows up.
     launched_at: Option<Instant>,
@@ -91,7 +96,9 @@ pub struct MainWindow {
 }
 
 impl MainWindow {
+
     pub fn new(ctx: &egui::Context, shared: &mut Shared) -> Self {
+
         // Qt changeLanguage(initial): keep Config.wtf in sync with the language.
         sync_wtf_locale(&shared.config.wow_path(), &shared.config.language());
 
@@ -101,9 +108,10 @@ impl MainWindow {
             let bg = pick_random_background(&shared.config.background());
             shared.config.set_background(&bg);
         }
+
         let bg = shared.config.background();
 
-        let mut w = MainWindow {
+        let mut window = MainWindow {
             theme: Theme::for_background(&bg),
             background: None,
             pending_bg: None,
@@ -121,27 +129,32 @@ impl MainWindow {
             launched_at: None,
             bottom_h: 220.0,
         };
-        w.apply_theme(&bg);
-        w.update_server_info(shared);
-        w.refresh_primary_state(shared);
-        w
+
+        window.apply_theme(&bg);
+        window.update_server_info(shared);
+        window.refresh_primary_state(shared);
+        window
     }
 
     /// Draws the whole main viewport (the root `ui` of the eframe App).
     pub fn show(&mut self, ui: &mut Ui, shared: &mut Shared) {
+
         let ctx = ui.ctx().clone();
+
         self.poll_background(&ctx);
         self.poll_hd(shared);
         self.poll_process(&ctx);
 
         self.paint_background(ui);
         let mut click = None;
+
         egui::Frame::new()
             .inner_margin(egui::Margin::symmetric(SPACE_LG as i8, SPACE_MD as i8))
             .show(ui, |ui| {
                 ui.set_min_size(ui.available_size());
                 click = self.layout(ui, &ctx, shared);
             });
+            
         if let Some(c) = click {
             self.on_click(c, &ctx, shared);
         }
@@ -151,6 +164,7 @@ impl MainWindow {
             && let Some(outcome) = d.show(&ctx, shared)
         {
             let destination = d.destination().to_path_buf();
+
             self.download = None;
             self.on_download_complete(outcome, &destination, shared);
             self.refresh_primary_state(shared);
@@ -158,6 +172,7 @@ impl MainWindow {
 
         // The game covers / minimizes the launcher: keep the ui pass running
         // so the Wow.exe poll can see the game exit and restore the window.
+
         if self.wow_running
             || self
                 .launched_at
@@ -165,6 +180,7 @@ impl MainWindow {
         {
             ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaintWhileHidden);
         }
+
         if self.download.is_some()
             || self.hd.is_some()
             || self.pending_bg.is_some()
@@ -178,24 +194,30 @@ impl MainWindow {
     pub fn on_event(&mut self, ev: &AppEvent, ctx: &egui::Context, shared: &mut Shared) {
         let _ = ctx;
         match ev {
+
             AppEvent::BackgroundChanged(name) => self.apply_theme(name),
             AppEvent::SettingsChanged | AppEvent::RealmlistChanged => {
                 self.update_server_info(shared);
                 self.refresh_primary_state(shared);
             }
+
             // Every label is translated at render time.
             AppEvent::LanguageChanged | AppEvent::NotesChanged | AppEvent::Open(_) => {}
+
         }
     }
 
     /// App is closing: persist stats / play time.
     pub fn on_exit(&mut self, shared: &mut Shared) {
+
         let _ = shared;
+
         if self.wow_running
             && let Some(start) = self.session_start.take()
         {
             self.stats.total_play_time += start.elapsed().as_secs() as i64;
         }
+
         self.stats.save();
     }
 
@@ -204,7 +226,9 @@ impl MainWindow {
     /// Applies a background live: palette immediately, image decoded off the
     /// UI thread (the previous image stays until the new one is ready).
     fn apply_theme(&mut self, name: &str) {
+
         self.theme = Theme::for_background(name);
+
         let name = name.to_string();
         let (tx, rx) = mpsc::channel();
         let job = name.clone();
@@ -215,15 +239,18 @@ impl MainWindow {
                     assets::background(&job).or_else(|| assets::background(DEFAULT_BACKGROUND));
                 let _ = tx.send(bytes.and_then(assets::decode_image));
             });
+
         if spawned.is_ok() {
             self.pending_bg = Some((name, rx));
         }
     }
 
     fn poll_background(&mut self, ctx: &egui::Context) {
+
         let Some((name, rx)) = &self.pending_bg else {
             return;
         };
+
         match rx.try_recv() {
             Ok(img) => {
                 if let Some(img) = img {
@@ -235,6 +262,7 @@ impl MainWindow {
                 }
                 self.pending_bg = None;
             }
+
             Err(TryRecvError::Empty) => {}
             Err(TryRecvError::Disconnected) => self.pending_bg = None,
         }
@@ -242,9 +270,12 @@ impl MainWindow {
 
     /// Keep-aspect-by-expanding, centred (Qt paintEvent).
     fn paint_background(&self, ui: &Ui) {
+
         let rect = ui.max_rect();
         let painter = ui.painter();
+
         painter.rect_filled(rect, 0.0, Color32::from_rgb(0x10, 0x10, 0x18));
+
         if let Some(tex) = &self.background {
             let size = tex.size_vec2();
             if size.x > 0.0 && size.y > 0.0 {
@@ -259,6 +290,7 @@ impl MainWindow {
     // --- Layout ---------------------------------------------------------------
 
     fn layout(&mut self, ui: &mut Ui, ctx: &egui::Context, shared: &Shared) -> Option<Click> {
+
         let mut click = None;
         ui.spacing_mut().item_spacing = Vec2::splat(SPACE_MD);
 
@@ -268,6 +300,7 @@ impl MainWindow {
         // 2. Info panels take whatever the bottom block leaves.
         let spacing = ui.spacing().item_spacing.y;
         let panels_h = (ui.available_height() - self.bottom_h - spacing).max(120.0);
+
         self.panels(ui, shared, panels_h);
 
         // 3-6. Action zone, status, nav bar, footer (height measured for next frame).
@@ -275,16 +308,21 @@ impl MainWindow {
             .scope(|ui| self.bottom(ui, shared, &mut click))
             .response
             .rect;
+
         if (rect.height() - self.bottom_h).abs() > 0.5 {
             self.bottom_h = rect.height();
             ctx.request_repaint();
         }
+
         click
     }
 
     fn header(&self, ui: &mut Ui, shared: &Shared, click: &mut Option<Click>) {
+
         ui.horizontal(|ui| {
+
             match &self.logo {
+
                 Some(logo) => {
                     let s = logo.size_vec2();
                     let w = if s.y > 0.0 {
@@ -294,16 +332,22 @@ impl MainWindow {
                     };
                     ui.image((logo.id(), Vec2::new(w, LOGO_HEIGHT)));
                 }
+
                 None => {
                     ui.allocate_space(Vec2::new(LOGO_HEIGHT, LOGO_HEIGHT));
                 }
+
             }
+
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+
                 let label = if shared.config.language() == "en" {
                     "Lang: EN"
-                } else {
+                } 
+                else {
                     "Lang: FR"
                 };
+
                 let resp = widgets::level_button(
                     ui,
                     label,
@@ -316,14 +360,18 @@ impl MainWindow {
                 if resp.clicked() {
                     *click = Some(Click::Lang);
                 }
+
             });
         });
     }
 
     fn panels(&self, ui: &mut Ui, shared: &Shared, h: f32) {
+
         let pal = self.theme.palette;
         let accent = self.theme.tokens.accent;
+
         ui.horizontal(|ui| {
+
             ui.spacing_mut().item_spacing.x = SPACE_LG;
             let w = ((ui.available_width() - SPACE_LG) / 2.0).max(100.0);
             let size = Vec2::new(w, h);
@@ -351,6 +399,7 @@ impl MainWindow {
                 ui.vertical_centered(|ui| {
                     ui.label(theme::bold(shared.t("Statistiques de Jeu"), 18.0).color(accent));
                 });
+
                 let total = self.displayed_play_time();
                 self.stat_label(
                     ui,
@@ -359,6 +408,7 @@ impl MainWindow {
                         &[&(total / 3600), &((total % 3600) / 60)],
                     ),
                 );
+
                 self.stat_label(ui, shared.tf("Lancements: %1", &[&self.stats.launch_count]));
                 let last = match self.stats.last_session {
                     Some(d) => {
@@ -368,19 +418,23 @@ impl MainWindow {
                     }
                     None => shared.t("Dernière session: --"),
                 };
+
                 self.stat_label(ui, last);
+
             });
         });
     }
 
     /// Bordered stat line of the stats panel.
     fn stat_label(&self, ui: &mut Ui, text: String) {
+
         let pal = &self.theme.palette;
         let bg = if self.theme.background == "Azeroth" {
             Color32::from_rgba_unmultiplied(255, 255, 255, 100)
         } else {
             Color32::from_rgba_unmultiplied(0, 0, 0, 100)
         };
+
         egui::Frame::new()
             .fill(bg)
             .stroke(Stroke::new(2.0, pal.panel_border))
@@ -392,17 +446,22 @@ impl MainWindow {
                     ui.label(RichText::new(text).size(13.0).color(pal.text_primary));
                 });
             });
+
     }
 
     fn bottom(&self, ui: &mut Ui, shared: &Shared, click: &mut Option<Click>) {
+
         let pal = self.theme.palette;
         let tokens = self.theme.tokens;
 
         // Action zone: the ONE primary button + shared progress row.
         ui.vertical_centered(|ui| {
+
             ui.spacing_mut().item_spacing.y = SPACE_SM;
+
             let enabled = self.primary != PrimaryState::Downloading && self.hd.is_none();
             let label = self.primary_label(shared);
+
             if widgets::level_button(
                 ui,
                 &label,
@@ -415,6 +474,7 @@ impl MainWindow {
             {
                 *click = Some(Click::Primary);
             }
+
             if let Some(row) = &self.progress_row {
                 ui.label(
                     RichText::new(&row.label)
@@ -463,6 +523,7 @@ impl MainWindow {
                     *click = Some(c);
                 }
             };
+
             nav(ui, "RÉGLAGES", true, Click::Open(WindowKind::Settings));
             nav(ui, "ADDONS", true, Click::Open(WindowKind::Addons));
             nav(ui, "NOTES", true, Click::Open(WindowKind::Notes));
@@ -476,6 +537,7 @@ impl MainWindow {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 nav(ui, "QUITTER", true, Click::Quit);
             });
+            
         });
 
         // Footer.
