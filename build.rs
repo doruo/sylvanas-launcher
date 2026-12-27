@@ -1,11 +1,13 @@
 // Embeds the Windows icon + version metadata into SylvaniaLauncher.exe.
 fn main() {
-    println!("cargo:rerun-if-changed=Asset/LogoSylvania/LogoSylvania256.ico");
+
+    println!("cargo:rerun-if-changed=assets/LogoSylvania/logo.ico");
     println!("cargo:rerun-if-changed=translations/en.json");
 
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+
         let mut res = winresource::WindowsResource::new();
-        res.set_icon("Asset/LogoSylvania/LogoSylvania256.ico")
+        res.set_icon("assets/LogoSylvania/logo.ico")
             .set("ProductName", "Sylvania Launcher")
             .set(
                 "FileDescription",
