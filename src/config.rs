@@ -332,13 +332,13 @@ fn default_realmlist() -> Value {
 
 fn default_values() -> Map<String, Value> {
     let v = json!({
-        "sound_enabled": true,
+        "sound_enabled": false,
         "download_method": "direct",
         "max_upload_rate": 100,
         "max_download_rate": 0,
         "first_run": true,
         "auto_update": true,
-        "language": "fr",
+        "language": "en",
         "wow_path": "",
         "realmlist_entries": default_realmlist(),
         "active_realmlist_index": 0
