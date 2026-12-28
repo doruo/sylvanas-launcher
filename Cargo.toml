@@ -1,13 +1,13 @@
 [package]
-name = "sylvania-launcher"
+name = "sylvanas-launcher"
 version = "3.1.0"
 edition = "2024"
-description = "Sylvanas Launcher - World of Warcraft 3.3.5a"
+description = "Launcher for World of Warcraft v3.3.5a"
 license = "GPL-3.0-only"
 publish = false
 
 [[bin]]
-name = "SylvaniaLauncher"
+name = "SylvanasLauncher"
 path = "src/main.rs"
 
 [dependencies]

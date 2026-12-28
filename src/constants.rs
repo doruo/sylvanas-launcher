@@ -51,7 +51,7 @@ pub const CLIENT_EXPECTED_SIZE: u64 = 0;
 pub const CLIENT_SHA256: &str = "";
 
 pub const CLIENT_DISPLAY_NAME: &str = "WoW 3.3.5a";
-pub const WINDOW_TITLE: &str = "Sylvanas Launcher - World of Warcraft 3.3.5a";
+pub const WINDOW_TITLE: &str = "Sylvanas Launcher";
 pub const CLIENT_EXE_NAME: &str = "Wow.exe";
 pub const DEFAULT_REALM_NAME: &str = "Sylvania";
 pub const DEFAULT_REALMLIST: &str = "set realmlist sylvania-servergame.com";

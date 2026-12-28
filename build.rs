@@ -1,4 +1,4 @@
-// Embeds the Windows icon + version metadata into SylvaniaLauncher.exe.
+// Embeds the Windows icon + version metadata into SylvanasLauncher.exe.
 fn main() {
 
     println!("cargo:rerun-if-changed=assets/LogoSylvania/logo.ico");

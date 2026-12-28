@@ -64,7 +64,7 @@ impl HdPatchTask {
         let (tx, rx) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
         let worker_cancel = Arc::clone(&cancel);
-        let temp_dir = std::env::temp_dir().join("SylvaniaLauncher_HD");
+        let temp_dir = std::env::temp_dir().join("SylvanasLauncher_HD");
         let spawned = std::thread::Builder::new().name("hd-patch".into()).spawn({
             let tx = tx.clone();
             let i18n = i18n.clone();

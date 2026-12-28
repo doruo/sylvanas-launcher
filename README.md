@@ -5,7 +5,7 @@
 
 **World of Warcraft 3.3.5a (WotLK) Launcher**
 
-> **Vous êtes sous Linux ?** Une version native (AppImage + Wine-GE) est disponible sur la branche [`linux`](https://github.com/BlaMacfly/SylvaniaLauncher/tree/linux).
+> **Vous êtes sous Linux ?** Une version native (AppImage + Wine-GE) est disponible sur la branche [`linux`](https://github.com/BlaMacfly/SylvanasLauncher/tree/linux).
 
 ## Aperçu
 
@@ -40,7 +40,7 @@
 **v3.1** - Application native Rust (egui) - un seul exécutable, sans DLL
 
 ### Nouveautés v3.1
-- **Réécriture complète en Rust** (egui/eframe) à la place de C++/Qt : un unique `SylvaniaLauncher.exe` qui embarque fonds, logo, sons et traductions - plus aucune DLL Qt/FFmpeg à déployer. Extraction des archives en Rust pur (plus de PowerShell). Configuration, notes, statistiques et addons existants repris tels quels.
+- **Réécriture complète en Rust** (egui/eframe) à la place de C++/Qt : un unique `SylvanasLauncher.exe` qui embarque fonds, logo, sons et traductions - plus aucune DLL Qt/FFmpeg à déployer. Extraction des archives en Rust pur (plus de PowerShell). Configuration, notes, statistiques et addons existants repris tels quels.
 - **Retrait du support Legion 7.3.5** : le launcher est de nouveau dédié à WotLK 3.3.5a. Les configurations et statistiques v3.0 sont migrées automatiquement (seules les données WotLK sont conservées).
 - **Nouvel addon recommandé : Sylvania Survival 0.2.0** - jauges de nourriture, d'hydratation et de froid pour le défi Survie, installable en un clic depuis la fenêtre Addons.
 
@@ -82,7 +82,7 @@
 ## Téléchargement
 
 - [Télécharger depuis le site officiel](https://sylvania-servergame.com/launcher)
-- [Releases GitHub](https://github.com/BlaMacfly/SylvaniaLauncher/releases) (dernière version : v3.1)
+- [Releases GitHub](https://github.com/BlaMacfly/SylvanasLauncher/releases) (dernière version : v3.1)
 
 ## Configuration requise
 
@@ -100,7 +100,7 @@ cargo build --release
 cargo test
 ```
 
-L'exécutable est produit dans `target/release/SylvaniaLauncher.exe`. Il est autonome : il suffit de le distribuer seul (assets et traductions sont intégrés).
+L'exécutable est produit dans `target/release/SylvanasLauncher.exe`. Il est autonome : il suffit de le distribuer seul (assets et traductions sont intégrés).
 
 ### Organisation du code
 - `src/core/` - logique métier sans interface (notes, rappels, addons, patch HD, téléchargement du client)

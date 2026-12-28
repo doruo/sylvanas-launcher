@@ -334,7 +334,7 @@ pub fn spawn_scan(
 
 // --- Install pipeline ----------------------------------------------------------------
 
-/// Temp directory of one install: `<tmp>/SylvaniaLauncher_Addons/<safe id>`.
+/// Temp directory of one install: `<tmp>/SylvanasLauncher_Addons/<safe id>`.
 #[derive(Debug, Clone)]
 pub struct Staging {
     pub dir: PathBuf,
@@ -346,7 +346,7 @@ impl Staging {
     pub fn create(id: &str) -> std::io::Result<Self> {
         let sid = safe_id(id);
         let dir = std::env::temp_dir()
-            .join("SylvaniaLauncher_Addons")
+            .join("SylvanasLauncher_Addons")
             .join(&sid);
         if dir.exists() {
             let _ = std::fs::remove_dir_all(&dir);
@@ -503,7 +503,7 @@ fn download_trusted(
         }
     });
     let client = reqwest::blocking::Client::builder()
-        .user_agent(format!("SylvaniaLauncher/{APP_VERSION}"))
+        .user_agent(format!("SylvanasLauncher/{APP_VERSION}"))
         .connect_timeout(Duration::from_secs(20))
         .timeout(None)
         .redirect(policy)
