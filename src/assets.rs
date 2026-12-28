@@ -3,12 +3,12 @@
 use eframe::egui;
 
 pub static LOGO_PNG: &[u8] = include_bytes!("../assets/logo.png");
-pub static ICON_PNG: &[u8] = include_bytes!("../assets/logo.ico");
+pub static ICON_PNG: &[u8] = include_bytes!("../assets/logo.png");
 pub static ADDONS_MANIFEST_JSON: &str = include_str!("../resources/addons.json");
 
 pub static SOUND_LAUNCH: &[u8] = include_bytes!("../assets/sounds/launch.mp3");
 pub static SOUND_TOGGLE: &[u8] = include_bytes!("../assets/sounds/toggle.mp3");
-pub static SOUND_NOTIFICATION: &[u8] = include_bytes!("../assets/sounds/Notification.mp3");
+pub static SOUND_NOTIFICATION: &[u8] = include_bytes!("../assets/sounds/notification.mp3");
 
 /// Raw bytes of a background by base name (see constants::BACKGROUNDS).
 pub fn background(name: &str) -> Option<&'static [u8]> {
