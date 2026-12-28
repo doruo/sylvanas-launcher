@@ -58,7 +58,7 @@ See [LICENSE](LICENSE) for more details.
 ## Contribute
 
 Contributions are welcome ! 
-1. Fork this projet
+1. Fork this project
 2. Create your branch (`git checkout -b feature/AmazingFeature`)
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push on your branch (`git push origin feature/AmazingFeature`)
