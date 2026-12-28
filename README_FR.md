@@ -5,15 +5,21 @@
 
 **Un launcher simpliste pour World of Warcraft WotLK (3.3.5a)**
 
-![Interface Principale](screenshots/main_window.png)
+![Interface Principale](screenshots/fr/main_window.png)
 
-### Gestion des Serveurs
-
-![Gestion des Serveurs](screenshots/servers.png)
+## Fonctionnalités
 
 ### Réglages
 
-![Réglages](screenshots/settings.png)
+![Réglages](screenshots/fr/settings.png)
+
+### Gestion des Serveurs
+
+![Gestion des Serveurs](screenshots/fr/servers.png)
+
+### Notes
+
+![Notes](screenshots/fr/notes.png)
 
 ## Configuration requise
 

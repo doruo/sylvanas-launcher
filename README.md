@@ -5,17 +5,21 @@
 
 **A launcher for World of Warcraft WotLK (v3.3.5a)**.
 
-![Main Interface](screenshots/main_window.png)
+![Main Interface](screenshots/en/main_window.png)
 
 ## Features
 
-### Servers Management
-
-![Servers Management](screenshots/servers.png)
-
 ### Settings
 
-![Settings](screenshots/settings.png)
+![Settings](screenshots/en/settings.png)
+
+### Servers Management
+
+![Servers Management](screenshots/en/servers.png)
+
+### Notes
+
+![Notes](screenshots/en/notes.png)
 
 ## Required configuration
 
