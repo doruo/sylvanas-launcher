@@ -288,11 +288,17 @@ impl SettingsWindow {
     }
 
     fn appearance_section(&mut self, ui: &mut Ui, shared: &mut Shared) {
+
         centered_title(ui, &shared.t("Apparence"));
+
         ui.horizontal(|ui| {
+
             ui.label(RichText::new(shared.t("Arrière-plan:")).color(Color32::WHITE));
+
             let before = self.background.clone();
+
             ui.add_enabled_ui(!self.random_bg, |ui| {
+
                 egui::ComboBox::from_id_salt("settings-background")
                     .selected_text(self.background.clone())
                     .width(150.0)
@@ -301,20 +307,25 @@ impl SettingsWindow {
                             ui.selectable_value(&mut self.background, bg.to_string(), bg);
                         }
                     });
+
             });
+
             if self.background != before {
                 shared.emit(AppEvent::BackgroundChanged(self.background.clone()));
             }
 
-            let text = if self.random_bg { shared.t("🎲 Aléatoire : ON") } else { shared.t("🎲 Aléatoire : OFF") };
+            let text = if self.random_bg { shared.t("Aléatoire : Activé") } else { shared.t("Aléatoire : Désactivé") };
+
             let (fill, border, color) = if self.random_bg {
                 (hex("#3a6b2f"), hex("#5a8c4f"), Color32::WHITE)
             } else {
                 (hex("#42321d"), hex("#7a6a4d"), theme::GOLD)
             };
+
             let tip = shared.t(
                 "ON : change l'arrière-plan à chaque ouverture du launcher.\nOFF : garde toujours le même arrière-plan.",
             );
+
             if toggle_like_button(ui, theme::bold(text, 11.0).color(color), fill, border, vec2(0.0, 26.0))
                 .on_hover_text(tip)
                 .clicked()
@@ -326,17 +337,22 @@ impl SettingsWindow {
     }
 
     fn audio_section(&mut self, ui: &mut Ui, shared: &mut Shared) {
+
         centered_title(ui, &shared.t("Audio"));
+
         let label = RichText::new(shared.t("Activer les sons du launcher")).color(Color32::WHITE);
+
         if ui.checkbox(&mut self.sound, label).clicked() {
             shared.sounds.play("button");
         }
     }
 
     fn patch_section(&mut self, ui: &mut Ui, shared: &mut Shared) {
+
         let Some(panel) = self.patches.as_mut() else {
             return;
         };
+
         ui.add_space(SPACE_XS);
         centered_title(ui, &shared.t("Gestion des Patchs HD"));
 
@@ -356,10 +372,13 @@ impl SettingsWindow {
                 hex("#e0c0c0"),
             )
         };
+
         let tip = shared.t(
             "ACTIVÉ : active tous les patchs présents.\nDÉSACTIVÉ : éteint tous les patchs (client d'origine).",
         );
+
         let width = ui.available_width();
+        
         if toggle_like_button(
             ui,
             theme::bold(text, 13.0).color(color),
@@ -389,10 +408,13 @@ impl SettingsWindow {
         let danger_tip = shared.t(
             "Patch « Dangereux » : il remplace une table .dbc (risque de détection « unlike check » ou de crash selon le serveur).",
         );
+
         let absent_tip = shared.t("Ce patch n'est pas présent dans votre installation.");
+
         let (on_text, off_text, absent_text) =
             (shared.t("ACTIVÉ"), shared.t("ÉTEINT"), shared.t("Absent"));
         let mut clicked = None;
+
         egui::Frame::new()
             .stroke(Stroke::new(1.0, hex("#5a4a2d")))
             .corner_radius(5)
@@ -433,17 +455,22 @@ impl SettingsWindow {
                         }
                     });
             });
+
         if let Some(i) = clicked {
             shared.sounds.play("button");
             panel.toggle(i);
         }
+
     }
 
     fn enus_progress(&mut self, ui: &mut Ui, shared: &mut Shared) {
+
         if self.enus.task.is_none() && self.enus.result.is_none() {
             return;
         }
+
         let mut cancel = false;
+
         egui::Frame::new()
             .fill(hex("#151a2a"))
             .stroke(Stroke::new(1.0, hex("#3a4a5a")))
@@ -478,23 +505,28 @@ impl SettingsWindow {
                     ui.add(egui::Label::new(RichText::new(text).color(color)).wrap());
                 }
             });
+
         if cancel {
             shared.sounds.play("button");
             if let Some(task) = &self.enus.task {
                 task.cancel();
             }
         }
+
     }
 
     // --- Actions ----------------------------------------------------------------
 
     fn on_browse(&mut self, shared: &mut Shared) {
+
         shared.sounds.play("button");
+
         let start = if self.path.is_empty() {
             dirs::home_dir().unwrap_or_default()
         } else {
             PathBuf::from(&self.path)
         };
+
         let Some(dir) = rfd::FileDialog::new()
             .set_title(shared.t("Sélectionner le dossier World of Warcraft"))
             .set_directory(start)
@@ -502,7 +534,9 @@ impl SettingsWindow {
         else {
             return;
         };
+
         let dir = dir.to_string_lossy().into_owned();
+
         if !client_found(&dir)
             && !msg::confirm(
                 &shared.t("Confirmation"),
@@ -513,12 +547,15 @@ impl SettingsWindow {
         {
             return;
         }
+
         self.client_found = client_found(&dir);
         self.path = dir;
     }
 
     fn on_clear_cache(&mut self, shared: &mut Shared) {
+
         shared.sounds.play("button");
+
         if self.path.is_empty() {
             msg::warning(
                 &shared.t("Erreur"),
@@ -526,12 +563,15 @@ impl SettingsWindow {
             );
             return;
         }
+
         let cache = Path::new(&self.path).join("Cache");
+
         // symlink_metadata: never follow a link out of the client folder.
         if !std::fs::symlink_metadata(&cache).is_ok_and(|m| m.is_dir()) {
             msg::info(&shared.t("Info"), &shared.t("Aucun cache à vider."));
             return;
         }
+
         if !msg::confirm(
             &shared.t("Confirmer"),
             &shared.t(
@@ -540,6 +580,7 @@ impl SettingsWindow {
         ) {
             return;
         }
+
         match std::fs::remove_dir_all(&cache) {
             Ok(()) => msg::info(&shared.t("Succès"), &shared.t("Cache vidé avec succès!")),
             Err(e) => {
@@ -605,6 +646,7 @@ impl SettingsWindow {
     }
 
     fn on_ok(&mut self, shared: &mut Shared) {
+
         // Apply (including the new sound state) FIRST, then play the
         // confirmation click, so re-enabling sound is audibly confirmed.
         shared.config.set_wow_path(&self.path);
@@ -612,13 +654,16 @@ impl SettingsWindow {
         shared.config.set_sound_enabled(self.sound);
         shared.config.set_background(&self.background);
         shared.config.set_random_background(self.random_bg);
+
         let failures = self
             .patches
             .as_ref()
             .map(PatchPanel::apply)
             .unwrap_or_default();
+
         shared.config.save();
         shared.sounds.play("button");
+
         if !failures.is_empty() {
             msg::warning(
                 &shared.t("Erreur"),
@@ -628,6 +673,7 @@ impl SettingsWindow {
                 ),
             );
         }
+        
         shared.emit(AppEvent::SettingsChanged);
         self.open = false;
     }

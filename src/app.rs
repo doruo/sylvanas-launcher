@@ -73,14 +73,17 @@ pub struct App {
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+
         let ctx = &cc.egui_ctx;
         crate::theme::install_fonts(ctx);
         crate::theme::apply_global_style(ctx);
+
         egui_extras::install_image_loaders(ctx);
 
         let config = Config::load();
         let i18n = I18n::new(&config.language());
-        let sounds = Sounds::new(config.sound_enabled());
+        let sounds = Sounds::new(config.sound_enabled(false));
+
         let mut shared = Shared {
             config,
             i18n,
@@ -88,8 +91,10 @@ impl App {
             notes: NotesStore::load(),
             events: Vec::new(),
         };
+
         let main = ui::main_window::MainWindow::new(ctx, &mut shared);
         let tray = Tray::new(ctx);
+        
         App {
             shared,
             main,
