@@ -23,6 +23,7 @@ pub const FIND_MAX_DEPTH: usize = 4;
 /// Only https downloads from the Sylvania host are accepted (the manifest
 /// could be tampered with, or be an old embedded copy).
 pub fn is_trusted_url(url: &str) -> bool {
+
     reqwest::Url::parse(url)
         .map(|u| u.scheme() == "https" && u.host_str() == Some(SERVER_HOST))
         .unwrap_or(false)
@@ -30,6 +31,7 @@ pub fn is_trusted_url(url: &str) -> bool {
 
 /// Id sanitised for temp file/folder names (`[^A-Za-z0-9_.-]` → `_`).
 pub fn safe_id(id: &str) -> String {
+
     let s: String = id
         .chars()
         .map(|c| {
@@ -40,17 +42,23 @@ pub fn safe_id(id: &str) -> String {
             }
         })
         .collect();
-    if s.is_empty() { "addon".into() } else { s }
+
+    if s.is_empty() { 
+        "addon".into() 
+    } 
+    else { s }
 }
 
 /// A folder name that can safely be joined to the AddOns directory: a single
 /// plain component (no separator, no drive, no `..`).
 pub fn is_safe_folder_name(name: &str) -> bool {
+
     !name.is_empty()
         && name != "."
         && !name.contains("..")
         && !name.contains(['/', '\\', ':', '\0'])
         && Path::new(name).components().count() == 1
+
 }
 
 /// True if `<addons_dir>/<name>` is an existing directory (unsafe names: false).
@@ -62,6 +70,7 @@ pub fn folder_exists(addons_dir: &Path, name: &str) -> bool {
 
 /// Sub-directories of `dir` (no symlinks), sorted case-insensitively.
 fn sub_dirs(dir: &Path) -> Vec<String> {
+
     let mut out: Vec<String> = std::fs::read_dir(dir)
         .into_iter()
         .flatten()
@@ -70,21 +79,28 @@ fn sub_dirs(dir: &Path) -> Vec<String> {
         .filter_map(|e| e.file_name().into_string().ok())
         .collect();
     out.sort_by_key(|s| s.to_lowercase());
+
     out
 }
 
 /// Breadth-first, depth-limited search for a directory named `name` below
 /// `root` (`root/name` is depth 0).
 pub fn find_folder_in(root: &Path, name: &str, max_depth: usize) -> Option<PathBuf> {
+
     let mut queue = VecDeque::from([(root.to_path_buf(), 0usize)]);
+
     while let Some((dir, depth)) = queue.pop_front() {
+
         let candidate = dir.join(name);
+
         if candidate.is_dir() {
             return Some(candidate);
         }
+
         if depth >= max_depth {
             continue;
         }
+
         for sub in sub_dirs(&dir) {
             queue.push_back((dir.join(sub), depth + 1));
         }
@@ -94,37 +110,48 @@ pub fn find_folder_in(root: &Path, name: &str, max_depth: usize) -> Option<PathB
 
 /// Recursive copy (files overwritten; symlinks skipped).
 pub fn copy_dir_recursive(src: &Path, dst: &Path) -> std::io::Result<()> {
+
     std::fs::create_dir_all(dst)?;
+
     for entry in std::fs::read_dir(src)? {
+
         let entry = entry?;
         let ty = entry.file_type()?;
         let target = dst.join(entry.file_name());
+
         if ty.is_dir() {
             copy_dir_recursive(&entry.path(), &target)?;
-        } else if ty.is_file() {
+        } 
+        else if ty.is_file() {
             std::fs::copy(entry.path(), &target)?;
         }
     }
+    
     Ok(())
 }
 
 /// Moves `src` into `dest_parent` (replacing an existing copy). Falls back to
 /// copy + delete when rename fails (temp dir on another volume).
 pub fn move_dir_into(src: &Path, dest_parent: &Path) -> bool {
+
     let Some(name) = src.file_name() else {
         return false;
     };
+
     let dest = dest_parent.join(name);
     if dest.symlink_metadata().is_ok() {
         let _ = std::fs::remove_dir_all(&dest);
     }
+
     if std::fs::rename(src, &dest).is_ok() {
         return true;
     }
+
     if copy_dir_recursive(src, &dest).is_ok() {
         let _ = std::fs::remove_dir_all(src);
         return true;
     }
+
     false
 }
 
@@ -139,12 +166,14 @@ pub fn deploy_extracted(
     expected: &[String],
     addons_dir: &Path,
 ) -> Vec<String> {
+
     let root = expected
         .iter()
         .filter(|f| is_safe_folder_name(f))
         .find_map(|f| find_folder_in(extract_root, f, FIND_MAX_DEPTH))
         .and_then(|found| found.parent().map(Path::to_path_buf))
         .unwrap_or_else(|| extract_root.to_path_buf());
+
     sub_dirs(&root)
         .into_iter()
         .filter(|sub| move_dir_into(&root.join(sub), addons_dir))
@@ -153,8 +182,10 @@ pub fn deploy_extracted(
 
 /// Total size of the regular files below `path` (symlinks not followed).
 pub fn dir_size(path: &Path) -> u64 {
+
     let mut total = 0;
     let mut stack = vec![path.to_path_buf()];
+
     while let Some(dir) = stack.pop() {
         for entry in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
             let Ok(ty) = entry.file_type() else { continue };
@@ -171,21 +202,26 @@ pub fn dir_size(path: &Path) -> u64 {
 /// Deletes `<addons_dir>/<folder>` for each folder. Returns the folders that
 /// could not be removed (unsafe names are never touched and count as failures).
 pub fn remove_folders(addons_dir: &Path, folders: &[String]) -> Vec<String> {
+
     let mut failures = Vec::new();
+
     for folder in folders {
+
         if !is_safe_folder_name(folder) {
             failures.push(folder.clone());
             continue;
         }
+
         let path = addons_dir.join(folder);
-        let Ok(meta) = path.symlink_metadata() else {
-            continue;
-        };
+        let Ok(meta) = path.symlink_metadata() else {continue;};
+
         let res = if meta.is_dir() {
             std::fs::remove_dir_all(&path)
-        } else {
+        } 
+        else {
             std::fs::remove_file(&path)
         };
+
         if let Err(e) = res {
             log::warn!("Suppression de {} impossible : {e}", path.display());
             failures.push(folder.clone());
@@ -198,17 +234,23 @@ pub fn remove_folders(addons_dir: &Path, folders: &[String]) -> Vec<String> {
 
 /// Removes WoW colour codes (`|cAARRGGBB` and `|r`).
 pub fn strip_color_codes(s: &str) -> String {
+
     let mut out = String::with_capacity(s.len());
     let mut rest = s;
+
     while let Some(pos) = rest.find('|') {
+
         out.push_str(&rest[..pos]);
         let tail = &rest[pos..];
         let b = tail.as_bytes();
+
         if b.len() >= 10 && b[1] == b'c' && b[2..10].iter().all(u8::is_ascii_hexdigit) {
             rest = &tail[10..];
-        } else if let Some(after) = tail.strip_prefix("|r") {
+        } 
+        else if let Some(after) = tail.strip_prefix("|r") {
             rest = after;
-        } else {
+        } 
+        else {
             out.push('|');
             rest = &tail[1..];
         }
@@ -245,12 +287,15 @@ pub fn read_toc_value(toc_path: &Path, key: &str) -> String {
 /// One row of the "Installés" tab.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct InstalledEntry {
+
     /// Display name (registry name/id, or .toc Title, or folder name).
     pub name: String,
     pub version: String,
     pub size: u64,
+
     /// Folders deleted together with this row.
     pub folders: Vec<String>,
+
     /// Registry id ("" for manual installs).
     pub registry_id: String,
 }
@@ -268,30 +313,39 @@ pub fn scan_installed(
     addons_dir: &Path,
     registry: &[InstalledAddon],
 ) -> Option<Vec<InstalledEntry>> {
+
     if !addons_dir.is_dir() {
         return None;
     }
+
     let mut rows = Vec::new();
     let mut covered = HashSet::new();
 
     for a in registry {
+
         let present: Vec<String> = a
             .folders
             .iter()
             .filter(|f| folder_exists(addons_dir, f))
             .cloned()
             .collect();
+
         if present.is_empty() {
             continue;
         }
+
         let size = present.iter().map(|f| dir_size(&addons_dir.join(f))).sum();
         covered.extend(present.iter().cloned());
+
         rows.push(InstalledEntry {
+
             name: if a.name.is_empty() {
                 a.id.clone()
-            } else {
+            } 
+            else {
                 a.name.clone()
             },
+
             version: a.version.clone(),
             size,
             folders: present,
@@ -300,12 +354,15 @@ pub fn scan_installed(
     }
 
     for sub in sub_dirs(addons_dir) {
+
         if covered.contains(&sub) || !is_safe_folder_name(&sub) {
             continue;
         }
+
         let dir = addons_dir.join(&sub);
         let toc = dir.join(format!("{sub}.toc"));
         let title = read_toc_value(&toc, "Title");
+
         rows.push(InstalledEntry {
             name: if title.is_empty() { sub.clone() } else { title },
             version: read_toc_value(&toc, "Version"),
@@ -322,7 +379,9 @@ pub fn spawn_scan(
     addons_dir: PathBuf,
     registry: Vec<InstalledAddon>,
 ) -> mpsc::Receiver<Option<Vec<InstalledEntry>>> {
+
     let (tx, rx) = mpsc::channel();
+
     std::thread::Builder::new()
         .name("addons-scan".into())
         .spawn(move || {
@@ -342,18 +401,23 @@ pub struct Staging {
 }
 
 impl Staging {
+
     /// Creates the staging directory and the (empty) archive file.
     pub fn create(id: &str) -> std::io::Result<Self> {
+
         let sid = safe_id(id);
         let dir = std::env::temp_dir()
             .join("SylvanasLauncher_Addons")
             .join(&sid);
+
         if dir.exists() {
             let _ = std::fs::remove_dir_all(&dir);
         }
+
         std::fs::create_dir_all(&dir)?;
         let zip = dir.join(format!("{sid}.zip"));
         std::fs::File::create(&zip)?;
+
         Ok(Staging { dir, zip })
     }
 
@@ -406,14 +470,17 @@ pub fn spawn_install(
     staging: Staging,
     addons_dir: PathBuf,
 ) -> InstallJob {
+
     let (tx, rx) = mpsc::channel();
     let cancel = Arc::new(AtomicBool::new(false));
     let flag = cancel.clone();
+
     let worker = move || {
         let result = run_install(&url, &expected, &staging, &addons_dir, &flag, &tx);
         staging.remove();
         let _ = tx.send(InstallEvent::Finished(result));
     };
+
     if let Err(e) = std::thread::Builder::new()
         .name("addons-install".into())
         .spawn(worker)
@@ -423,6 +490,7 @@ pub fn spawn_install(
         let _ = tx.send(InstallEvent::Finished(Err(InstallError::Extract)));
         return InstallJob { rx: rx2, cancel };
     }
+
     InstallJob { rx, cancel }
 }
 
@@ -434,18 +502,24 @@ fn run_install(
     cancel: &AtomicBool,
     tx: &mpsc::Sender<InstallEvent>,
 ) -> Result<Vec<String>, InstallError> {
+
     let mut last_pct = None;
+
     download_trusted(url, &staging.zip, cancel, |received, total| {
+
         let pct = total
             .filter(|t| *t > 0)
             .map(|t| (received.saturating_mul(100) / t).min(100) as u8);
+
         if pct != last_pct || received == 0 {
             last_pct = pct;
             let _ = tx.send(InstallEvent::Downloading(pct));
         }
     })
     .map_err(|e| {
+
         log::warn!("Téléchargement de l'addon {url} : {e}");
+
         if cancel.load(Ordering::Relaxed) {
             InstallError::Cancelled
         } else {
@@ -458,8 +532,11 @@ fn run_install(
     }
 
     let _ = tx.send(InstallEvent::Extracting(0.0));
+
     let root = staging.extract_root();
+
     crate::util::archive::extract_zip(&staging.zip, &root, cancel, |done, total| {
+
         if total > 0 && (done % 16 == 0 || done == total) {
             let _ = tx.send(InstallEvent::Extracting(done as f32 / total as f32));
         }
@@ -476,7 +553,9 @@ fn run_install(
     if cancel.load(Ordering::Relaxed) {
         return Err(InstallError::Cancelled);
     }
+
     let deployed = deploy_extracted(&root, expected, addons_dir);
+
     if deployed.is_empty() {
         Err(InstallError::NoFolders)
     } else {
@@ -492,16 +571,21 @@ fn download_trusted(
     cancel: &AtomicBool,
     mut on_progress: impl FnMut(u64, Option<u64>),
 ) -> Result<u64, String> {
+
     let policy = reqwest::redirect::Policy::custom(|attempt| {
+
         if attempt.previous().len() >= 10 {
             attempt.error("trop de redirections")
-        } else if attempt.url().scheme() == "https" && attempt.url().host_str() == Some(SERVER_HOST)
+        } 
+        else if attempt.url().scheme() == "https" && attempt.url().host_str() == Some(SERVER_HOST)
         {
             attempt.follow()
-        } else {
+        } 
+        else {
             attempt.stop()
         }
     });
+
     let client = reqwest::blocking::Client::builder()
         .user_agent(format!("SylvanasLauncher/{APP_VERSION}"))
         .connect_timeout(Duration::from_secs(20))
@@ -509,27 +593,36 @@ fn download_trusted(
         .redirect(policy)
         .build()
         .map_err(|e| e.to_string())?;
+
     let mut resp = client.get(url).send().map_err(|e| e.to_string())?;
+
     if !resp.status().is_success() {
         return Err(format!("HTTP {}", resp.status()));
     }
+
     let total = resp.content_length();
     let mut file = std::fs::File::create(dest).map_err(|e| e.to_string())?;
     let mut buf = vec![0u8; 64 * 1024];
     let mut received = 0u64;
+
     on_progress(0, total);
+
     loop {
+
         if cancel.load(Ordering::Relaxed) {
             return Err("cancelled".into());
         }
+
         let n = resp.read(&mut buf).map_err(|e| e.to_string())?;
         if n == 0 {
             break;
         }
+
         file.write_all(&buf[..n]).map_err(|e| e.to_string())?;
         received += n as u64;
         on_progress(received, total);
     }
+
     file.flush().map_err(|e| e.to_string())?;
     Ok(received)
 }

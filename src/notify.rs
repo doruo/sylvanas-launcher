@@ -3,9 +3,11 @@
 
 /// Shows a Windows toast. Never blocks the UI: sent from a short-lived thread.
 pub fn toast(title: &str, body: &str) {
+
     #[cfg(windows)]
     {
         let (title, body) = (title.to_string(), body.to_string());
+
         std::thread::spawn(move || {
             use tauri_winrt_notification::Toast;
             // The PowerShell AUMID is always registered, so the toast shows up
@@ -19,6 +21,7 @@ pub fn toast(title: &str, body: &str) {
             }
         });
     }
+    
     #[cfg(not(windows))]
     {
         let _ = (title, body);
@@ -34,27 +37,33 @@ pub struct Tray {
 }
 
 impl Tray {
+
     /// Creates the tray icon; `ctx` is woken when the icon is clicked.
     pub fn new(ctx: &eframe::egui::Context) -> Self {
+
         #[cfg(windows)]
         {
             // With a handler installed the receiver channel stays empty, so the
             // handler records the click itself and wakes the UI.
             let ctx = ctx.clone();
-            tray_icon::TrayIconEvent::set_event_handler(Some(
-                move |ev: tray_icon::TrayIconEvent| {
-                    if matches!(
-                        ev,
-                        tray_icon::TrayIconEvent::Click {
-                            button: tray_icon::MouseButton::Left,
-                            ..
-                        } | tray_icon::TrayIconEvent::DoubleClick { .. }
-                    ) {
-                        RESTORE_REQUESTED.store(true, std::sync::atomic::Ordering::Relaxed);
-                        ctx.request_repaint();
+
+            tray_icon::TrayIconEvent::set_event_handler(
+                Some(
+                    move |ev: tray_icon::TrayIconEvent| {
+                        if matches!(
+                            ev,
+                            tray_icon::TrayIconEvent::Click {
+                                button: tray_icon::MouseButton::Left,
+                                ..
+                            } | tray_icon::TrayIconEvent::DoubleClick { .. }
+                        ) {
+                            RESTORE_REQUESTED.store(true, std::sync::atomic::Ordering::Relaxed);
+                            ctx.request_repaint();
+                        }
                     }
-                },
-            ));
+                )
+            );
+
             let icon = image::load_from_memory(crate::assets::ICON_PNG)
                 .ok()
                 .and_then(|i| {
@@ -63,10 +72,13 @@ impl Tray {
                         .to_rgba8();
                     tray_icon::Icon::from_rgba(i.to_vec(), i.width(), i.height()).ok()
                 });
+
             let mut b = tray_icon::TrayIconBuilder::new().with_tooltip("Sylvanas Launcher");
+
             if let Some(icon) = icon {
                 b = b.with_icon(icon);
             }
+
             Tray {
                 _icon: b
                     .build()
@@ -74,6 +86,7 @@ impl Tray {
                     .ok(),
             }
         }
+
         #[cfg(not(windows))]
         {
             let _ = ctx;
