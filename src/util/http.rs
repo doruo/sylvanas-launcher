@@ -9,7 +9,7 @@ use std::time::Duration;
 
 pub fn client(timeout: Option<Duration>) -> reqwest::blocking::Client {
     let mut b = reqwest::blocking::Client::builder()
-        .user_agent(format!("SylvaniaLauncher/{APP_VERSION}"))
+        .user_agent(format!("SylvanasLauncher/{APP_VERSION}"))
         .connect_timeout(Duration::from_secs(20));
     // No overall timeout for big downloads; the caller passes one for small requests.
     b = b.timeout(timeout);

@@ -11,12 +11,12 @@ fn main() {
             .set("ProductName", "Sylvanas Launcher")
             .set(
                 "FileDescription",
-                "Sylvanas Launcher - World of Warcraft 3.3.5a",
+                "Sylvanas Launcher",
             )
-            .set("CompanyName", "Sylvania")
-            .set("LegalCopyright", "Copyright (C) 2026 Sylvania - GPLv3")
-            .set("OriginalFilename", "SylvaniaLauncher.exe")
-            .set("InternalName", "SylvaniaLauncher");
+            .set("CompanyName", "Doruo")
+            .set("LegalCopyright", "Copyright (C) 2026 Doruo - GPLv3")
+            .set("OriginalFilename", "SylvanasLauncher.exe")
+            .set("InternalName", "SylvanasLauncher");
         if let Err(e) = res.compile() {
             // Never fail the build over cosmetics (e.g. rc.exe missing).
             println!("cargo:warning=icône Windows non intégrée: {e}");

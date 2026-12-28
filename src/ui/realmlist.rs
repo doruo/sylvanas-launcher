@@ -253,7 +253,7 @@ impl RealmlistWindow {
                 field_label(ui, shared.t("Nom du serveur:"));
                 ui.add(
                     egui::TextEdit::singleline(&mut edit.name)
-                        .hint_text(shared.t("Ex: Sylvania"))
+                        .hint_text(shared.t("Ex: Sylvanas"))
                         .desired_width(f32::INFINITY)
                         .margin(egui::Margin::same(SPACE_SM as i8)),
                 );
