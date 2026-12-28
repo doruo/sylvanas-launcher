@@ -63,7 +63,7 @@ impl Tray {
                         .to_rgba8();
                     tray_icon::Icon::from_rgba(i.to_vec(), i.width(), i.height()).ok()
                 });
-            let mut b = tray_icon::TrayIconBuilder::new().with_tooltip("Sylvania Launcher");
+            let mut b = tray_icon::TrayIconBuilder::new().with_tooltip("Sylvanas Launcher");
             if let Some(icon) = icon {
                 b = b.with_icon(icon);
             }

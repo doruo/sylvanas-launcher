@@ -1,4 +1,4 @@
-//! Sylvania Launcher - World of Warcraft 3.3.5a launcher (Rust / egui).
+//! Sylvanas Launcher - World of Warcraft 3.3.5a launcher (Rust / egui).
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -41,7 +41,7 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
     eframe::run_native(
-        "Sylvania Launcher",
+        "Sylvanas Launcher",
         options,
         Box::new(|cc| Ok(Box::new(app::App::new(cc)))),
     )

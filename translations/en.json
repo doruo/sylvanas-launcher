@@ -279,7 +279,7 @@
  "dd/MM/yyyy hh:mm": "MM/dd/yyyy hh:mm",
  "installé par le launcher": "installed by the launcher",
  "o": "B",
- "© 2026 Sylvania Launcher v%1 - %2": "© 2026 Sylvania Launcher v%1 - %2",
+ "© 2026 Sylvanas Launcher v%1 - %2": "© 2026 Sylvanas Launcher v%1 - %2",
  "ÉTEINT": "OFF",
  "Échec de l'extraction: ": "Extraction failed: ",
  "Échéances passées pendant que le launcher était fermé :\n%1": "Deadlines passed while the launcher was closed:\n%1",
@@ -295,12 +295,12 @@
  "Modifier": "Edit",
  "✓ Actif": "✓ Active",
  "Ajouter": "Add",
- "Gestion des Serveurs - Sylvania Launcher": "🌐 Server Management - Sylvania Launcher",
+ "Gestion des Serveurs - Sylvanas Launcher": "Server Management - Sylvanas Launcher",
  "Aléatoire : Désactivé": "Random: OFF",
  "Aléatoire : Activé": "Random: ON",
  "Calendrier": "Calendar",
  "Mes Notes": "My Notes",
- "Notes - Sylvania Launcher": "📝 Notes - Sylvania Launcher",
+ "Notes - Sylvanas Launcher": "Notes - Sylvanas Launcher",
  "Exporter": "Export",
  "Importer": "Import"
 }

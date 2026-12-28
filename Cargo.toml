@@ -2,7 +2,7 @@
 name = "sylvania-launcher"
 version = "3.1.0"
 edition = "2024"
-description = "Sylvania Launcher - World of Warcraft 3.3.5a"
+description = "Sylvanas Launcher - World of Warcraft 3.3.5a"
 license = "GPL-3.0-only"
 publish = false
 

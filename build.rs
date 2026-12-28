@@ -8,10 +8,10 @@ fn main() {
 
         let mut res = winresource::WindowsResource::new();
         res.set_icon("assets/LogoSylvania/logo.ico")
-            .set("ProductName", "Sylvania Launcher")
+            .set("ProductName", "Sylvanas Launcher")
             .set(
                 "FileDescription",
-                "Sylvania Launcher - World of Warcraft 3.3.5a",
+                "Sylvanas Launcher - World of Warcraft 3.3.5a",
             )
             .set("CompanyName", "Sylvania")
             .set("LegalCopyright", "Copyright (C) 2026 Sylvania - GPLv3")

@@ -317,7 +317,7 @@ impl NotesStore {
         if let Some(home) = dirs::home_dir() {
             old.push(
                 home.join("Documents")
-                    .join("Sylvania Launcher")
+                    .join("Sylvanas Launcher")
                     .join("data")
                     .join(NOTES_FILE),
             );

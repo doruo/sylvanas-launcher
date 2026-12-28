@@ -1,13 +1,13 @@
 //! Filesystem locations. They match the Qt build exactly
 //! (`QStandardPaths::AppLocalDataLocation` with organization "Sylvania" and
-//! application "Sylvania Launcher"), so existing user data is picked up.
+//! application "Sylvanas Launcher"), so existing user data is picked up.
 
 use std::path::PathBuf;
 
-/// `%LOCALAPPDATA%/Sylvania/Sylvania Launcher` (created on demand).
+/// `%LOCALAPPDATA%/Sylvania/Sylvanas Launcher` (created on demand).
 pub fn app_data_dir() -> PathBuf {
     let base = dirs::data_local_dir().unwrap_or_else(std::env::temp_dir);
-    let dir = base.join("Sylvania").join("Sylvania Launcher");
+    let dir = base.join("Sylvania").join("Sylvanas Launcher");
     let _ = std::fs::create_dir_all(&dir);
     dir
 }
