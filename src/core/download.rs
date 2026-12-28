@@ -35,15 +35,18 @@ pub struct DownloadParams {
 }
 
 impl DownloadParams {
+
     /// WoW 3.3.5a client (Qt `configureForClient`).
     pub fn for_client(
         destination: PathBuf,
         realmlist_address: Option<String>,
         language: &str,
     ) -> Self {
+
         let address = realmlist_address
             .filter(|a| !a.trim().is_empty())
             .unwrap_or_else(|| constants::DEFAULT_REALMLIST.to_string());
+
         DownloadParams {
             url: constants::CLIENT_URL.to_string(),
             destination,
@@ -113,6 +116,7 @@ pub struct DownloadTask {
 
 impl DownloadTask {
     pub fn start(params: DownloadParams, i18n: I18n) -> Self {
+
         let (tx, rx) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
         let worker_cancel = cancel.clone();
@@ -120,9 +124,11 @@ impl DownloadTask {
         let spawned = std::thread::Builder::new()
             .name("client-download".into())
             .spawn(move || Worker::new(params, worker_i18n, tx, worker_cancel).run_to_end());
+        
         if let Err(e) = spawned {
             log::warn!("Impossible de lancer le téléchargement: {e}");
         }
+        
         DownloadTask {
             rx,
             cancel,
@@ -687,6 +693,7 @@ impl Worker {
     }
 
     fn extract(&mut self, path: &Path) -> Result<Option<PathBuf>, Fail> {
+
         self.snap.status = self.t("Extraction des fichiers en cours...");
         self.snap.speed = self.t("Veuillez patienter...");
         self.snap.size.clear();
@@ -720,6 +727,7 @@ impl Worker {
         let _ = std::fs::remove_file(path);
         let client_dir = find_client_exe(&dest).and_then(|exe| exe.parent().map(Path::to_path_buf));
         let target = client_dir.clone().unwrap_or_else(|| dest.clone());
+
         if let Err(e) = write_config_wtf(&target, &self.p.language, &self.p.realmlist_address) {
             log::warn!("Impossible d'écrire Config.wtf: {e}");
         }
