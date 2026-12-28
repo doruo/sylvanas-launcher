@@ -57,6 +57,8 @@ pub const DEFAULT_REALM_NAME: &str = "Sylvania";
 pub const DEFAULT_REALMLIST: &str = "set realmlist sylvania-servergame.com";
 pub const APP_VERSION: &str = "3.1";
 
+pub const AUTHOR_NAME: &str = "Doruo";
+
 // --- Theme ------------------------------------------------------------------
 pub const ACCENT_COLOR: &str = "#d4af37"; // WoW gold
 pub const BACKGROUNDS: [&str; 7] = [

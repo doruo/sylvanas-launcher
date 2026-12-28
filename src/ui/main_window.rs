@@ -545,7 +545,7 @@ impl MainWindow {
             ui.label(
                 RichText::new(shared.tf(
                     "© 2027 Sylvanas Launcher v%1 - %2",
-                    &[&APP_VERSION, &CLIENT_DISPLAY_NAME],
+                    &[&APP_VERSION, &AUTHOR_NAME],
                 ))
                 .size(11.0)
                 .color(pal.text_secondary),
@@ -740,7 +740,7 @@ impl MainWindow {
 
     fn on_hd_clicked(&mut self, shared: &mut Shared) {
         shared.sounds.play("button");
-        let title = shared.t("Patch HD");
+        let title = shared.t("Installer Patch HD");
 
         let wow = shared.config.wow_path();
         if wow.is_empty() || client_exe_path(&shared.config).is_none() {
@@ -798,7 +798,7 @@ impl MainWindow {
         self.hd = None;
         self.progress_row = None;
         if let Some((ok, message)) = finished {
-            let title = shared.t("Patch HD");
+            let title = shared.t("Installer Patch HD");
             if ok {
                 msg::info(&title, &shared.t("Patch HD installé avec succès."));
             } else {
