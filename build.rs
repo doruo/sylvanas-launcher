@@ -1,7 +1,7 @@
 // Embeds the Windows icon + version metadata into SylvanasLauncher.exe.
 fn main() {
 
-    println!("cargo:rerun-if-changed=assets/LogoSylvania/logo.ico");
+    println!("cargo:rerun-if-changed=assets/logo.ico");
     println!("cargo:rerun-if-changed=translations/en.json");
 
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
