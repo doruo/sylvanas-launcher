@@ -425,22 +425,30 @@ impl SettingsWindow {
                     .max_height(PATCH_LIST_MAX_HEIGHT)
                     .auto_shrink([false, true])
                     .show(ui, |ui| {
+
                         for (i, row) in panel.rows.iter().enumerate() {
+
                             ui.horizontal(|ui| {
+
                                 let label =
                                     theme::bold(shared.t(row.def.label), 11.0).color(theme::GOLD);
                                 let mut resp = ui.label(label);
+
                                 if row.def.dangerous {
                                     resp |= ui
-                                        .label(RichText::new("⚠").size(11.0).color(hex("#e0a040")));
+                                        .label(RichText::new("(!)").size(11.0).color(hex("#e0a040")));
                                     resp.on_hover_text(danger_tip.as_str());
                                 }
+
                                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+
                                     ui.add_space(SPACE_XS);
+
                                     if !row.present {
                                         ui.add_enabled(false, feature_toggle(&absent_text, false))
                                             .on_disabled_hover_text(absent_tip.as_str());
-                                    } else {
+                                    } 
+                                    else {
                                         let text = if row.on { &on_text } else { &off_text };
                                         if ui
                                             .add(feature_toggle(text, row.on))
@@ -537,13 +545,13 @@ impl SettingsWindow {
 
         let dir = dir.to_string_lossy().into_owned();
 
-        if !client_found(&dir)
-            && !msg::confirm(
+        if client_found(&dir) == false
+            && msg::confirm(
                 &shared.t("Confirmation"),
                 &shared.t(
                     "Wow.exe n'a pas été trouvé dans ce dossier.\n\nVoulez-vous utiliser cet emplacement (par exemple pour une nouvelle installation) ?",
                 ),
-            )
+            ) == false
         {
             return;
         }
