@@ -257,7 +257,7 @@
  "Une installation est déjà en cours. Veuillez patienter.": "An installation is already in progress. Please wait.",
  "Une interface utilisateur complète, moderne et minimaliste.": "A complete, modern and minimalist user interface.",
  "Vente et réparation automatique chez les marchands.": "Automatic selling and repairing at vendors.",
- "Veuillez d'abord configurer le chemin d'installation de World of Warcraft dans les réglages.": "Please configure the World of Warcraft installation path in the settings first.",
+ "Veuillez d'abord configurer le chemin d'installation de WoW dans les réglages.": "Please configure the WoW installation path in the settings first.",
  "Veuillez d'abord configurer le dossier WoW (Wow.exe)": "Please configure the WoW folder first (Wow.exe)",
  "Veuillez patienter...": "Please wait...",
  "Veuillez sélectionner au moins un addon à supprimer.": "Please select at least one addon to delete.",
@@ -295,12 +295,12 @@
  "Modifier": "Edit",
  "✓ Actif": "✓ Active",
  "Ajouter": "Add",
- "Gestion des Serveurs - Sylvanas Launcher": "Server Management - Sylvanas Launcher",
+ "Gestion des Serveurs": "Server Management",
  "Aléatoire : Désactivé": "Random: OFF",
  "Aléatoire : Activé": "Random: ON",
  "Calendrier": "Calendar",
  "Mes Notes": "My Notes",
- "Notes - Sylvanas Launcher": "Notes - Sylvanas Launcher",
+ "Notes": "Notes",
  "Exporter": "Export",
  "Importer": "Import"
 }

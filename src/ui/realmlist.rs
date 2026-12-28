@@ -41,7 +41,7 @@ impl RealmlistWindow {
 
     /// Renders the window (via `ui::child_window`). Returns false once closed.
     pub fn show(&mut self, ctx: &egui::Context, shared: &mut Shared) -> bool {
-        let title = shared.t("Gestion des Serveurs - Sylvanas Launcher");
+        let title = shared.t("Gestion des Serveurs");
         let mut close = false;
         let open = child_window(
             ctx,

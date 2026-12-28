@@ -185,7 +185,7 @@ impl NotesWindow {
     /// Renders the window (via `ui::child_window`). Returns false once closed.
     pub fn show(&mut self, ctx: &egui::Context, shared: &mut Shared) -> bool {
         self.refresh(&shared.notes);
-        let title = clean(shared.t("Notes - Sylvanas Launcher"));
+        let title = clean(shared.t("Notes"));
         let open = super::child_window(
             ctx,
             app::window_id(WindowKind::Notes),
