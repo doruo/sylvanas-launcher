@@ -14,7 +14,7 @@ fn main() {
                 "Sylvanas Launcher",
             )
             .set("CompanyName", "Doruo")
-            .set("LegalCopyright", "Copyright (C) 2026 Doruo - GPLv3")
+            .set("LegalCopyright", "Copyright (C) 2027 Doruo - GPLv3")
             .set("OriginalFilename", "SylvanasLauncher.exe")
             .set("InternalName", "SylvanasLauncher");
         if let Err(e) = res.compile() {

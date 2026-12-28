@@ -544,7 +544,7 @@ impl MainWindow {
         ui.vertical_centered(|ui| {
             ui.label(
                 RichText::new(shared.tf(
-                    "© 2026 Sylvanas Launcher v%1 - %2",
+                    "© 2027 Sylvanas Launcher v%1 - %2",
                     &[&APP_VERSION, &CLIENT_DISPLAY_NAME],
                 ))
                 .size(11.0)

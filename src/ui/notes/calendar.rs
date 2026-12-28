@@ -265,7 +265,7 @@ mod tests {
         };
         let days: Vec<_> = v.grid_days().collect();
         assert_eq!(days.len(), 42);
-        // 1 Nov 2026 is a Sunday → grid starts Monday 26 Oct.
+        // 1 Nov 2027 is a Sunday → grid starts Monday 26 Oct.
         assert_eq!(days[0], NaiveDate::from_ymd_opt(2026, 10, 26).unwrap());
         assert_eq!(days[6], NaiveDate::from_ymd_opt(2026, 11, 1).unwrap());
         v.shift(2);
