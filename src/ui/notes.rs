@@ -263,7 +263,7 @@ impl NotesWindow {
     // --- Left pane: calendar + day filter -------------------------------------
 
     fn calendar_pane(&mut self, ui: &mut Ui, shared: &mut Shared) {
-        ui.label(theme::bold(clean(shared.t("📅 Calendrier")), 16.0).color(GOLD));
+        ui.label(theme::bold(clean(shared.t("Calendrier")), 16.0).color(GOLD));
 
         let today = Local::now().date_naive();
         // Frame margins + 1 px stroke on each side.
@@ -318,26 +318,35 @@ impl NotesWindow {
     // --- Right pane: header + post-it grid ------------------------------------
 
     fn notes_pane(&mut self, ui: &mut Ui, shared: &mut Shared) {
+
         ui.horizontal(|ui| {
-            ui.label(theme::bold(clean(shared.t("📌 Mes Notes")), 24.0).color(GOLD));
+
+            ui.label(theme::bold(clean(shared.t("Mes Notes")), 24.0).color(GOLD));
+
             let n = self.visible.len();
+
             let count = if self.filter.is_some() {
                 shared.tf("%1 notes (filtrées)", &[&n])
             } else {
                 shared.tf("%1 notes", &[&n])
             };
+
             ui.label(RichText::new(count).color(TEXT_MUTED).size(14.0));
 
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+
                 let tokens = ThemeTokens::default();
+
                 let add = shared.t("+ Nouvelle Note");
                 if widgets::level_button(ui, &add, Level::Primary, &tokens, true, 150.0).clicked() {
                     self.editor = Some(Editor::new_note());
                 }
-                if widgets::dialog_button(ui, &clean(shared.t("📤 Exporter"))).clicked() {
+
+                if widgets::dialog_button(ui, &clean(shared.t("Exporter"))).clicked() {
                     self.deferred.push(Deferred::Export);
                 }
-                if widgets::dialog_button(ui, &clean(shared.t("📥 Importer"))).clicked() {
+
+                if widgets::dialog_button(ui, &clean(shared.t("Importer"))).clicked() {
                     self.deferred.push(Deferred::Import);
                 }
             });
@@ -347,15 +356,19 @@ impl NotesWindow {
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .show(ui, |ui| {
+
                 ui.add_space(SPACE_XS);
                 let gap = SPACE_MD;
+
                 // Leave room for the post-it shadows on the right.
                 let width = ui.available_width() - SPACE_SM;
                 let cols = (((width + gap) / (CARD_MIN_W + gap)).floor() as usize).max(1);
                 let card_w = ((width - gap * (cols as f32 - 1.0)) / cols as f32).floor();
                 let now = now_local();
                 let mut action = None;
+
                 for row in self.visible.chunks(cols) {
+
                     ui.horizontal(|ui| {
                         ui.add_space(SPACE_XS);
                         ui.spacing_mut().item_spacing.x = gap;
@@ -379,9 +392,11 @@ impl NotesWindow {
     // --- Add / edit dialog ------------------------------------------------------
 
     fn editor_dialog(&mut self, ctx: &egui::Context, shared: &mut Shared) {
+
         let Some(ed) = self.editor.as_mut() else {
             return;
         };
+        
         let mut save = false;
         let mut cancel = false;
         let en = shared.i18n.is_en();

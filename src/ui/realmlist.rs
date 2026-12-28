@@ -92,17 +92,17 @@ impl RealmlistWindow {
         let mut close = false;
         let mut action: Option<Action> = None;
         ui.horizontal(|ui| {
-            if widgets::dialog_button(ui, &shared.t("➕ Ajouter")).clicked() {
+            if widgets::dialog_button(ui, &shared.t("Ajouter")).clicked() {
                 action = Some(Action::Add);
             }
-            if widgets::dialog_button(ui, &shared.t("✏️ Modifier")).clicked() {
+            if widgets::dialog_button(ui, &shared.t("Modifier")).clicked() {
                 action = Some(Action::Edit);
             }
-            if widgets::dialog_button(ui, &shared.t("🗑️ Supprimer")).clicked() {
+            if widgets::dialog_button(ui, &shared.t("Supprimer")).clicked() {
                 action = Some(Action::Delete);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if widgets::dialog_button(ui, &shared.t("✅ Appliquer")).clicked() {
+                if widgets::dialog_button(ui, &shared.t("Appliquer")).clicked() {
                     action = Some(Action::Apply);
                 }
             });
@@ -187,7 +187,7 @@ impl RealmlistWindow {
                     });
                     if is_active {
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            ui.label(theme::bold(shared.t("✓ Actif"), 13.0).color(hex("#4CAF50")));
+                            ui.label(theme::bold(shared.t("Actif"), 13.0).color(hex("#4CAF50")));
                         });
                     }
                 });
