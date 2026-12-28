@@ -3,48 +3,30 @@
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![Version](https://img.shields.io/badge/version-v3.1-success)
 
-**World of Warcraft 3.3.5a (WotLK) Launcher**
+**A launcher for World of Warcraft WotLK (v3.3.5a)**.
 
-## Aperçu
+![Main Interface](screenshots/main_window.png)
 
-### Interface Principale
-![Interface Principale](screenshots/main_window.png)
+## Features
 
-### Gestion des Serveurs
-![Gestion des Serveurs](screenshots/servers.png)
+### Servers Management
 
-### Réglages
-![Réglages](screenshots/settings.png)
+![Servers Management](screenshots/servers.png)
 
-### Notes (Style Post-it)
-![Notes](screenshots/notes.png)
+### Settings
 
-## Fonctionnalités
+![Settings](screenshots/settings.png)
 
-- **Lancement du jeu** avec configuration automatique du realmlist
-- **Bouton unique Installer / Jouer** : détecte le client et enchaîne automatiquement Installer → Téléchargement → Jouer
-- **Patch HD Sylvania** : installation automatique du patch haute définition (Data, Interface)
-- **ARAC** (All Races All Classes) : activable/désactivable
-- **Fond d'écran aléatoire** : option ON/OFF
-- **Auto-Configuration** : génération automatique du `Config.wtf`
-- **Statistiques de jeu** : temps de jeu, nombre de lancements
-- **Notes personnelles** style post-it avec couleurs, **calendrier** et **rappels** (notifications Windows natives + son)
-- **Gestionnaire d'AddOns** : addons recommandés en un clic, catalogue, suppression des addons installés
-- **Réglages** : chemin WoW (sélection libre), cache, AddOns, sons, taille de fenêtre
-- **Gestion des serveurs** : ajouter, modifier, supprimer
+## Required configuration
 
-## Téléchargement
-
-- [Releases GitHub](https://github.com/doruo/sylvanas-launcher/releases) (dernière version : v3.1)
-
-## Configuration requise
-
-- Windows 10/11 (64-bit)
-- 100 MB d'espace disque (launcher uniquement)
-- Connexion Internet
+- Windows 10/11 (64-bit) / Wine for Linux
+- 100 MB disk space (launcher only)
+- Internet connection
 
 ### Build (Windows)
-Prérequis : [Rust](https://rustup.rs) (toolchain MSVC stable) et les Build Tools de Visual Studio.
+
+Pre-required : [Rust](https://rustup.rs) (toolchain MSVC stable), and Build Tools from Visual Studio.
+
 ```bash
 # Depuis la racine du dépôt
 cargo build --release
@@ -53,30 +35,37 @@ cargo build --release
 cargo test
 ```
 
-L'exécutable est produit dans `target/release/SylvanasLauncher.exe`. Il est autonome : il suffit de le distribuer seul (assets et traductions sont intégrés).
+The executable is created in `target/release/SylvanasLauncher.exe`.
 
-### Organisation du code
-- `src/core/` - logique métier sans interface (notes, rappels, addons, patch HD, téléchargement du client)
-- `src/ui/` - fenêtres egui (principale, réglages, notes, serveurs, addons, téléchargement)
-- `src/config.rs`, `src/stats.rs`, `src/i18n.rs`, `src/theme.rs` - configuration, statistiques, traductions FR/EN (`translations/en.json`), thèmes
-- `assets/` - images et sons intégrés à la compilation ; `resources/addons.json` - manifeste d'addons de secours
+## Downloads
+
+- [GitHub Releases](https://github.com/doruo/sylvanas-launcher/releases) (latest : v3.1)
+
+### Structure
+
+- `src/core/` - logical section (notes, addons, patch HD)
+- `src/ui/` - egui window (main, settings, notes, servers, addons, download)
+- `src/config.rs`, `src/stats.rs`, `src/i18n.rs`, `src/theme.rs` - configuration, stats, localization EN/FR (`translations/en.json`), themes
+- `assets/` - images and sounds
+- `resources/addons.json` - emergency addons manifest 
 
 ## Licence
 
-Ce projet est sous licence **GNU GPL v3**. Vous êtes libre de copier, modifier et redistribuer ce logiciel tant que vous conservez cette même licence.
+This launcher is licenced under **GNU GPL v3**.
 
-Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+See [LICENSE](LICENSE) for more details.
 
-## Contribuer
+## Contribute
 
-Les contributions sont les bienvenues ! 
-1. Forkez le projet
-2. Créez votre branche (`git checkout -b feature/AmazingFeature`)
-3. Committez vos changements (`git commit -m 'Add some AmazingFeature'`)
-4. Pushez vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrez une Pull Request
+Contributions are welcome ! 
+1. Fork this projet
+2. Create your branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push on your branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## Auteur
+## Authors
 
-© 2027 Doruo
-Fork of Sylvania Community Launcher
+© 2027 - Doruo
+
+Fork: [Sylvania Launcher](https://github.com/BlaMacfly/SylvaniaLauncher)
