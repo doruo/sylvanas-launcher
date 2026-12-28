@@ -82,7 +82,7 @@ impl App {
 
         let config = Config::load();
         let i18n = I18n::new(&config.language());
-        let sounds = Sounds::new(config.sound_enabled(false));
+        let sounds = Sounds::new(config.sound_enabled());
 
         let mut shared = Shared {
             config,
