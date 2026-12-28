@@ -5,6 +5,8 @@
 
 **Un launcher simpliste pour World of Warcraft WotLK (3.3.5a)**
 
+[English version](https://github.com/doruo/sylvanas-launcher)
+
 ![Interface Principale](screenshots/fr/main_window.png)
 
 ## Fonctionnalités

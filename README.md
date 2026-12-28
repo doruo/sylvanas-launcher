@@ -5,6 +5,8 @@
 
 **A launcher for World of Warcraft WotLK (v3.3.5a)**.
 
+[French version](https://github.com/doruo/sylvanas-launcher/blob/master/README_FR.md)
+
 ![Main Interface](screenshots/en/main_window.png)
 
 ## Features
