@@ -1,5 +1,5 @@
 //! Shared widgets: the 3-level button system (primary / secondary / tertiary,
-//! vertical 3-stop gradient, hover / pressed / disabled / focus states — same
+//! vertical 3-stop gradient, hover / pressed / disabled / focus states - same
 //! look as the Qt ButtonStyles), themed panels and a few dialog helpers.
 
 use crate::constants::*;

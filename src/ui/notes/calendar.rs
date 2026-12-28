@@ -49,7 +49,7 @@ const HOVER_BG: Color32 = Color32::from_rgb(0x33, 0x33, 0x33);
 const DARK_TEXT: Color32 = Color32::from_rgb(0x1a, 0x1a, 0x1a);
 
 /// Decoration of one day (Qt: bold gold text for created notes, gold
-/// background for reminders — the reminder look wins).
+/// background for reminders - the reminder look wins).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum DayMark {
     #[default]

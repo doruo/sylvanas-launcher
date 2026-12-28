@@ -131,7 +131,7 @@ pub fn move_dir_into(src: &Path, dest_parent: &Path) -> bool {
 /// Locates the directory of the extracted tree that actually holds the addon
 /// folders (an expected folder is used as a hint, so archives wrapping
 /// everything in an extra top folder still work), then deploys EVERY
-/// top-level folder it contains into `addons_dir` — that is what installs
+/// top-level folder it contains into `addons_dir` - that is what installs
 /// multi-folder addons completely (DBM ships 13 folders, Details 9…).
 /// Returns the deployed folder names.
 pub fn deploy_extracted(

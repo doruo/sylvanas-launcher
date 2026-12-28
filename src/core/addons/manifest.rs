@@ -2,7 +2,7 @@
 //!
 //! Fetches `constants::ADDON_MANIFEST_URL` on a worker thread and, if that
 //! fails or returns nothing usable, falls back to the copy embedded in the
-//! executable (`assets::ADDONS_MANIFEST_JSON`) so the list always renders —
+//! executable (`assets::ADDONS_MANIFEST_JSON`) so the list always renders -
 //! even offline. Adding an addon later is a server-side manifest edit.
 
 use serde_json::Value;

@@ -268,7 +268,7 @@ fn copy_overwrite(from: &Path, to: &Path) -> std::io::Result<()> {
 }
 
 /// `WTF/Config.wtf` written after installation (same content as the Qt
-/// version, byte for byte — including its double-encoded voice-chat names).
+/// version, byte for byte - including its double-encoded voice-chat names).
 const CONFIG_WTF: &str = "SET locale \"frFR\"\n\
 SET hwDetect \"0\"\n\
 SET gxRefresh \"60\"\n\

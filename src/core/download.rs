@@ -654,7 +654,7 @@ impl Worker {
     // --- Integrity + extraction -------------------------------------------------
 
     fn verify(&mut self, path: &Path) -> Result<(), Fail> {
-        // 1) Expected size, when known. Checked before hashing — cheap and final.
+        // 1) Expected size, when known. Checked before hashing - cheap and final.
         if self.p.expected_size > 0 {
             let actual = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
             if actual != self.p.expected_size {

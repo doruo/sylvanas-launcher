@@ -394,7 +394,7 @@ impl AddonsWindow {
                 if row.folders.len() > 1 {
                     line.push_str(&format!("   [{}]", row.folders.join(", ")));
                 }
-                line.push_str(&format!("   — {}", shared.t("installé par le launcher")));
+                line.push_str(&format!("   - {}", shared.t("installé par le launcher")));
             }
 
             let selected = v.selected.contains(&i);

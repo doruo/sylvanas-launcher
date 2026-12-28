@@ -1,4 +1,4 @@
-//! Addon manager window (Qt `AddonsWindow`): three tabs — recommended addons
+//! Addon manager window (Qt `AddonsWindow`): three tabs - recommended addons
 //! from the manifest (install / update / uninstall), the bundled quick-install
 //! catalogue, and the folders present in Interface/AddOns (multi-select
 //! delete, registry-aware for multi-folder addons).

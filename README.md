@@ -37,12 +37,12 @@
 
 ## Version actuelle
 
-**v3.1** - Application native Rust (egui) — un seul exécutable, sans DLL
+**v3.1** - Application native Rust (egui) - un seul exécutable, sans DLL
 
 ### Nouveautés v3.1
-- **Réécriture complète en Rust** (egui/eframe) à la place de C++/Qt : un unique `SylvaniaLauncher.exe` qui embarque fonds, logo, sons et traductions — plus aucune DLL Qt/FFmpeg à déployer. Extraction des archives en Rust pur (plus de PowerShell). Configuration, notes, statistiques et addons existants repris tels quels.
+- **Réécriture complète en Rust** (egui/eframe) à la place de C++/Qt : un unique `SylvaniaLauncher.exe` qui embarque fonds, logo, sons et traductions - plus aucune DLL Qt/FFmpeg à déployer. Extraction des archives en Rust pur (plus de PowerShell). Configuration, notes, statistiques et addons existants repris tels quels.
 - **Retrait du support Legion 7.3.5** : le launcher est de nouveau dédié à WotLK 3.3.5a. Les configurations et statistiques v3.0 sont migrées automatiquement (seules les données WotLK sont conservées).
-- **Nouvel addon recommandé : Sylvania Survival 0.2.0** — jauges de nourriture, d'hydratation et de froid pour le défi Survie, installable en un clic depuis la fenêtre Addons.
+- **Nouvel addon recommandé : Sylvania Survival 0.2.0** - jauges de nourriture, d'hydratation et de froid pour le défi Survie, installable en un clic depuis la fenêtre Addons.
 
 ### Nouveautés v3.0
 - **Bouton principal à 3 états** : « Installer » quand le client est absent, progression pendant le téléchargement, « Jouer » quand il est détecté. Le bouton « Télécharger » redondant a été retiré.
@@ -103,10 +103,10 @@ cargo test
 L'exécutable est produit dans `target/release/SylvaniaLauncher.exe`. Il est autonome : il suffit de le distribuer seul (assets et traductions sont intégrés).
 
 ### Organisation du code
-- `src/core/` — logique métier sans interface (notes, rappels, addons, patch HD, téléchargement du client)
-- `src/ui/` — fenêtres egui (principale, réglages, notes, serveurs, addons, téléchargement)
-- `src/config.rs`, `src/stats.rs`, `src/i18n.rs`, `src/theme.rs` — configuration, statistiques, traductions FR/EN (`translations/en.json`), thèmes
-- `assets/` — images et sons intégrés à la compilation ; `resources/addons.json` — manifeste d'addons de secours
+- `src/core/` - logique métier sans interface (notes, rappels, addons, patch HD, téléchargement du client)
+- `src/ui/` - fenêtres egui (principale, réglages, notes, serveurs, addons, téléchargement)
+- `src/config.rs`, `src/stats.rs`, `src/i18n.rs`, `src/theme.rs` - configuration, statistiques, traductions FR/EN (`translations/en.json`), thèmes
+- `assets/` - images et sons intégrés à la compilation ; `resources/addons.json` - manifeste d'addons de secours
 
 ## Licence
 

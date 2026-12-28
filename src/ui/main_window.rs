@@ -1,4 +1,4 @@
-//! Main window — port of the Qt MainWindow (+ WowButton states).
+//! Main window - port of the Qt MainWindow (+ WowButton states).
 //!
 //! Layout: header (logo + language toggle), server and stats panels, the one
 //! primary 3-state button (Installer / Téléchargement / Jouer) with the shared
@@ -544,7 +544,7 @@ impl MainWindow {
         ui.vertical_centered(|ui| {
             ui.label(
                 RichText::new(shared.tf(
-                    "© 2026 Sylvania Launcher v%1 — %2",
+                    "© 2026 Sylvania Launcher v%1 - %2",
                     &[&APP_VERSION, &CLIENT_DISPLAY_NAME],
                 ))
                 .size(11.0)
@@ -573,7 +573,7 @@ impl MainWindow {
         match &self.status {
             Status::Loading => shared.t("Chargement..."),
             Status::NotDetected => shared.tf(
-                "Client %1 non détecté — cliquez sur INSTALLER.",
+                "Client %1 non détecté - cliquez sur INSTALLER.",
                 &[&CLIENT_DISPLAY_NAME],
             ),
             Status::Ready(server) => shared.tf(
@@ -700,7 +700,7 @@ impl MainWindow {
 
     fn start_client_install(&mut self, shared: &mut Shared) {
         let title = shared.tf(
-            "Choisir l'emplacement d'installation — %1",
+            "Choisir l'emplacement d'installation - %1",
             &[&CLIENT_DISPLAY_NAME],
         );
         let mut dialog = rfd::FileDialog::new().set_title(&title);

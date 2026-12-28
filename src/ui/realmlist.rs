@@ -1,4 +1,4 @@
-//! Server (realmlist) management window — port of the Qt RealmlistWindow and
+//! Server (realmlist) management window - port of the Qt RealmlistWindow and
 //! its ServerEditDialog (shown here as a modal inside the same OS window).
 
 use crate::app::{AppEvent, Shared};

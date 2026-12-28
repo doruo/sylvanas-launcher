@@ -60,7 +60,7 @@ impl DownloadDialog {
         }
 
         let title = shared.tf(
-            "Téléchargement du Client — %1",
+            "Téléchargement du Client - %1",
             &[&constants::CLIENT_DISPLAY_NAME],
         );
         let cancel_text = shared.t("Annuler");
