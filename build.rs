@@ -1,4 +1,4 @@
-// Embeds the Windows icon + version metadata into SylvanasLauncher.exe.
+// Embeds the Windows icon + version metadata into .exe.
 fn main() {
 
     println!("cargo:rerun-if-changed=assets/logo.ico");
@@ -15,8 +15,8 @@ fn main() {
             )
             .set("CompanyName", "Doruo")
             .set("LegalCopyright", "Copyright (C) 2027 Doruo - GPLv3")
-            .set("OriginalFilename", "SylvanasLauncher.exe")
-            .set("InternalName", "SylvanasLauncher");
+            .set("OriginalFilename", "sylvanas-launcher.exe")
+            .set("InternalName", "sylvanas-launcher");
         if let Err(e) = res.compile() {
             // Never fail the build over cosmetics (e.g. rc.exe missing).
             println!("cargo:warning=icône Windows non intégrée: {e}");
