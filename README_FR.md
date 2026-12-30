@@ -19,10 +19,6 @@
 
 ![Gestion des Serveurs](screenshots/fr/servers.png)
 
-### Notes
-
-![Notes](screenshots/fr/notes.png)
-
 ## Configuration requise
 
 - Windows 10/11 (64-bit)
@@ -48,8 +44,8 @@ L'exécutable est produit dans `target/release/SylvanasLauncher.exe`. Il est aut
 - [Releases GitHub](https://github.com/doruo/sylvanas-launcher/releases) (dernière version : v3.1)
 
 ### Organisation du code
-- `src/core/` - logique métier sans interface (notes, rappels, addons, patch HD, téléchargement du client)
-- `src/ui/` - fenêtres egui (principale, réglages, notes, serveurs, addons, téléchargement)
+- `src/core/` - logique métier sans interface (rappels, addons, patch HD, téléchargement du client)
+- `src/ui/` - fenêtres egui (principale, réglages, serveurs, addons, téléchargement)
 - `src/config.rs`, `src/stats.rs`, `src/i18n.rs`, `src/theme.rs` - configuration, statistiques, traductions FR/EN (`translations/en.json`), thèmes
 - `assets/` - images et sons intégrés à la compilation ; `resources/addons.json` - manifeste d'addons de secours
 

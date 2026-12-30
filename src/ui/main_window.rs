@@ -202,7 +202,7 @@ impl MainWindow {
             }
 
             // Every label is translated at render time.
-            AppEvent::LanguageChanged | AppEvent::NotesChanged | AppEvent::Open(_) => {}
+            AppEvent::LanguageChanged | AppEvent::Open(_) => {}
 
         }
     }
@@ -526,7 +526,6 @@ impl MainWindow {
 
             nav(ui, "RÉGLAGES", true, Click::Open(WindowKind::Settings));
             nav(ui, "ADDONS", true, Click::Open(WindowKind::Addons));
-            nav(ui, "NOTES", true, Click::Open(WindowKind::Notes));
             nav(ui, "SERVEURS", true, Click::Open(WindowKind::Servers));
             nav(
                 ui,

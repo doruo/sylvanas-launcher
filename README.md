@@ -19,10 +19,6 @@
 
 ![Servers Management](screenshots/en/servers.png)
 
-### Notes
-
-![Notes](screenshots/en/notes.png)
-
 ## Required configuration
 
 - Windows 10/11 (64-bit) / Wine for Linux
@@ -49,8 +45,8 @@ The executable is created in `target/release/SylvanasLauncher.exe`.
 
 ### Structure
 
-- `src/core/` - logical section (notes, addons, patch HD)
-- `src/ui/` - egui window (main, settings, notes, servers, addons, download)
+- `src/core/` - logical section (addons, patch HD)
+- `src/ui/` - egui window (main, settings, servers, addons, download)
 - `src/config.rs`, `src/stats.rs`, `src/i18n.rs`, `src/theme.rs` - configuration, stats, localization EN/FR (`translations/en.json`), themes
 - `assets/` - images and sounds
 - `resources/addons.json` - emergency addons manifest 

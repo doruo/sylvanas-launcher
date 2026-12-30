@@ -17,7 +17,7 @@ pub fn config_dir() -> PathBuf {
     app_data_dir()
 }
 
-/// Directory holding notes, categories and stats (created on demand).
+/// Directory holding categories and stats (created on demand).
 pub fn data_dir() -> PathBuf {
     let dir = app_data_dir().join("data");
     let _ = std::fs::create_dir_all(&dir);

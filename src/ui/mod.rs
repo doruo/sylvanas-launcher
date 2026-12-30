@@ -4,7 +4,6 @@
 pub mod addons;
 pub mod download;
 pub mod main_window;
-pub mod notes;
 pub mod realmlist;
 pub mod settings;
 pub mod widgets;

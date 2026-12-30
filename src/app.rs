@@ -1,9 +1,7 @@
 //! Application root: shared state, cross-window events and the eframe App
-//! that owns the main window, the secondary windows, reminders and the tray.
+//! that owns the main window, the secondary windows, and the tray.
 
 use crate::config::Config;
-use crate::core::notes::NotesStore;
-use crate::core::reminders::ReminderService;
 use crate::i18n::I18n;
 use crate::notify::Tray;
 use crate::sound::Sounds;
@@ -22,8 +20,6 @@ pub enum AppEvent {
     RealmlistChanged,
     /// UI language switched (FR ⇄ EN).
     LanguageChanged,
-    /// Notes changed outside the notes window (e.g. a reminder fired).
-    NotesChanged,
     /// Open (or focus) a secondary window.
     Open(WindowKind),
 }
@@ -31,7 +27,6 @@ pub enum AppEvent {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WindowKind {
     Settings,
-    Notes,
     Servers,
     Addons,
 }
@@ -41,7 +36,6 @@ pub struct Shared {
     pub config: Config,
     pub i18n: I18n,
     pub sounds: Sounds,
-    pub notes: NotesStore,
     /// Events raised this frame (see [`AppEvent`]).
     pub events: Vec<AppEvent>,
 }
@@ -64,10 +58,8 @@ pub struct App {
     shared: Shared,
     main: ui::main_window::MainWindow,
     settings: Option<ui::settings::SettingsWindow>,
-    notes: Option<ui::notes::NotesWindow>,
     servers: Option<ui::realmlist::RealmlistWindow>,
     addons: Option<ui::addons::AddonsWindow>,
-    reminders: ReminderService,
     tray: Tray,
 }
 
@@ -88,7 +80,6 @@ impl App {
             config,
             i18n,
             sounds,
-            notes: NotesStore::load(),
             events: Vec::new(),
         };
 
@@ -99,10 +90,8 @@ impl App {
             shared,
             main,
             settings: None,
-            notes: None,
             servers: None,
             addons: None,
-            reminders: ReminderService::new(),
             tray,
         }
     }
@@ -112,9 +101,6 @@ impl App {
         match kind {
             WindowKind::Settings if self.settings.is_none() => {
                 self.settings = Some(ui::settings::SettingsWindow::new(s))
-            }
-            WindowKind::Notes if self.notes.is_none() => {
-                self.notes = Some(ui::notes::NotesWindow::new(s))
             }
             WindowKind::Servers if self.servers.is_none() => {
                 self.servers = Some(ui::realmlist::RealmlistWindow::new(s))
@@ -140,9 +126,6 @@ impl App {
                     continue;
                 }
                 self.main.on_event(&ev, ctx, &mut self.shared);
-                if let Some(w) = self.notes.as_mut() {
-                    w.on_event(&ev, &mut self.shared);
-                }
             }
         }
     }
@@ -152,7 +135,6 @@ impl App {
 pub fn window_id(kind: WindowKind) -> &'static str {
     match kind {
         WindowKind::Settings => "settings",
-        WindowKind::Notes => "notes",
         WindowKind::Servers => "servers",
         WindowKind::Addons => "addons",
     }
@@ -160,14 +142,13 @@ pub fn window_id(kind: WindowKind) -> &'static str {
 
 impl eframe::App for App {
     /// Runs before every frame AND while the window is minimized (when eframe
-    /// skips `ui`): reminders must fire and the tray icon must restore the
+    /// skips `ui`): the tray icon must restore the
     /// window even then.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         if self.tray.take_restore_request() {
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
             ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
         }
-        self.reminders.tick(&mut self.shared);
         // Keep this ticking while hidden (cheap: no egui pass runs then).
         ctx.request_repaint_after(std::time::Duration::from_secs(1));
     }
@@ -182,11 +163,6 @@ impl eframe::App for App {
         {
             self.settings = None;
         }
-        if let Some(w) = self.notes.as_mut()
-            && !w.show(&ctx, shared)
-        {
-            self.notes = None;
-        }
         if let Some(w) = self.servers.as_mut()
             && !w.show(&ctx, shared)
         {
@@ -200,7 +176,7 @@ impl eframe::App for App {
 
         self.dispatch_events(&ctx);
 
-        // Keep timers (play-time poll, reminders) ticking while idle.
+        // Keep timers (play-time poll) ticking while idle.
         ctx.request_repaint_after(std::time::Duration::from_secs(1));
     }
 
